@@ -55,8 +55,7 @@ public class SecurityConfig {
 
                         .requestMatchers("/api/auth/**", "/", "/public/**", "/test", "/oauth2/**").permitAll()
 
-                        .anyRequest().authenticated()
-                )
+                        .anyRequest().authenticated())
 
                 // 🔹 OAuth2 login
                 .oauth2Login(oauth -> oauth.successHandler(oAuth2SuccessHandler))
@@ -82,9 +81,8 @@ public class SecurityConfig {
 
         config.setAllowedOrigins(List.of(
                 "http://localhost:5173",
-                "https://dev-moveweb.mroads.com"
-		"http://move-web.s3-website.ap-south-2.amazonaws.com"
-        ));
+                "https://dev-moveweb.mroads.com",
+                "http://move-web.s3-website.ap-south-2.amazonaws.com"));
 
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of(
@@ -92,8 +90,7 @@ public class SecurityConfig {
                 "Content-Type",
                 "X-Requested-With",
                 "Accept",
-                "Origin"
-        ));
+                "Origin"));
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
